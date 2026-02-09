@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Vädervarningar</title>
+
+  <!-- PWA / iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Väder">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Varningsbanner -->
+  <div id="warnings-banner" class="warnings-banner"></div>
+
+  <main id="app">
+    <div class="loading" id="loading">Laddar väderdata…</div>
+
+    <!-- Palma de Mallorca -->
+    <section id="location-palma" class="location-section"></section>
+
+    <!-- Stavsnäs -->
+    <section id="location-stavsnas" class="location-section"></section>
+
+    <p class="updated-at" id="updated-at"></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

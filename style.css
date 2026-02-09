@@ -1,0 +1,295 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --surface-light: #1f3054;
+  --accent: #4fc3f7;
+  --text: #e0e0e0;
+  --text-dim: #8899aa;
+  --warning: #ff9800;
+  --danger: #f44336;
+  --safe: #4caf50;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: var(--safe-top);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Varningsbanner — alltid synlig */
+.warnings-banner {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.warning-item {
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.warning-item.orange {
+  background: var(--warning);
+  color: #1a1a2e;
+}
+
+.warning-item.red {
+  background: var(--danger);
+  color: #fff;
+}
+
+.warning-item.safe {
+  background: var(--safe);
+  color: #fff;
+}
+
+.warning-icon::before {
+  content: '⚠';
+}
+
+.safe-icon::before {
+  content: '✓';
+}
+
+/* Huvudinnehåll */
+main {
+  padding: 8px 10px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Platssektioner */
+.location-section {
+  margin-bottom: 10px;
+}
+
+.location-header {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+/* Aktuellt väder-kort */
+.current-card {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.weather-icon-wrap {
+  flex-shrink: 0;
+}
+
+.weather-icon-wrap svg {
+  width: 48px;
+  height: 48px;
+}
+
+.current-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.current-info .temperature {
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+  color: #fff;
+}
+
+.current-info .temperature span {
+  font-size: 16px;
+  color: var(--text-dim);
+}
+
+.current-info .condition {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.current-stats {
+  display: flex;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.current-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+}
+
+.current-stat .label {
+  font-size: 9px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.current-stat .value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.current-stat .value.warn { color: var(--warning); }
+.current-stat .value.danger { color: var(--danger); }
+
+/* Prognoskort */
+.forecast {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.forecast-day {
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.forecast-day:active {
+  background: var(--surface-light);
+}
+
+.forecast-summary {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  gap: 6px;
+}
+
+.forecast-icon svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.forecast-date {
+  flex: 1;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.forecast-temps {
+  font-size: 12px;
+  color: #fff;
+  min-width: 50px;
+  text-align: right;
+}
+
+.forecast-temps .low {
+  color: var(--text-dim);
+}
+
+.forecast-wind,
+.forecast-rain {
+  font-size: 11px;
+  color: var(--text-dim);
+  min-width: 45px;
+  text-align: right;
+}
+
+.forecast-wind.warn, .forecast-rain.warn { color: var(--warning); font-weight: 600; }
+.forecast-wind.danger, .forecast-rain.danger { color: var(--danger); font-weight: 600; }
+
+.forecast-expand {
+  font-size: 9px;
+  color: var(--text-dim);
+  transition: transform 0.2s;
+}
+
+.forecast-day.open .forecast-expand {
+  transform: rotate(180deg);
+}
+
+/* Timvy */
+.hourly-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.forecast-day.open .hourly-detail {
+  max-height: 600px;
+}
+
+.hourly-grid {
+  display: grid;
+  grid-template-columns: 42px 1fr 1fr 1fr;
+  padding: 0 10px 8px;
+  font-size: 11px;
+}
+
+.hourly-grid .hour-header {
+  font-size: 9px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--surface-light);
+  margin-bottom: 2px;
+}
+
+.hourly-grid .hour-cell {
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.hourly-grid .hour-cell.warn { color: var(--warning); font-weight: 600; }
+.hourly-grid .hour-cell.danger { color: var(--danger); font-weight: 600; }
+
+/* Uppdateringstid */
+.updated-at {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 4px;
+  padding-bottom: 8px;
+}
+
+/* Laddning / fel */
+.loading {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 60px 0;
+  font-size: 15px;
+}
+
+.error {
+  text-align: center;
+  color: var(--danger);
+  padding: 20px 0;
+  font-size: 13px;
+}
